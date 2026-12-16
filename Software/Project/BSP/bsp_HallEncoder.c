@@ -2,9 +2,30 @@
 #include "tim.h"
 
 
-Encoder s_encoder_left =
+Encoder encoder_FL =
 {
     .htim   = &htim2,
+    .cpr    = ENCODER_CPR,
+    .invert = -1,//方向，1或-1
+};
+
+Encoder encoder_FR =
+{
+    .htim   = &htim3,
+    .cpr    = ENCODER_CPR,
+    .invert = -1,//方向，1或-1
+};
+
+Encoder encoder_RL =
+{
+    .htim   = &htim4,
+    .cpr    = ENCODER_CPR,
+    .invert = -1,//方向，1或-1
+};
+
+Encoder encoder_RR =
+{
+    .htim   = &htim5,
     .cpr    = ENCODER_CPR,
     .invert = -1,//方向，1或-1
 };
@@ -42,27 +63,43 @@ static void encoder_reset(Encoder *enc)
     enc->total_pos = 0;
 }
 //计算转速
-static float encoder_delta_to_rpm(const Encoder *enc, int32_t delta, float dt)
+static float encoder_delta_to_rpm(Encoder *enc, float dt)
 {
     if (dt <= 0.0f)
     {
         return 0.0f;
     }
+    int32_t delta = encoder_get_delta(enc);
     return ((float)delta / enc->cpr) * (60.0f / dt);
 }
 //初始化
 void Encoder_Init(void)
 {
-    encoder_init_one(&s_encoder_left);
+    encoder_init_one(&encoder_FL);
+    encoder_init_one(&encoder_FR);
+    encoder_init_one(&encoder_RL);
+    encoder_init_one(&encoder_RR);
 }
 
 //便携函数
-int32_t Encoder_LeftDelta(void)  { return encoder_get_delta(&s_encoder_left);  }
-/*add encoders...*/
-int32_t Encoder_LeftTotal(void)  { return encoder_get_total(&s_encoder_left);  }
-/*add encoders...*/
-void Encoder_LeftReset(void)  { encoder_reset(&s_encoder_left);  }
-/*add encoders...*/
-float Encoder_LeftRPM(int32_t delta, float dt)  { return encoder_delta_to_rpm(&s_encoder_left,  delta, dt); }
-/*add encoders...*/
+int32_t Encoder_DeltaFL(void)  { return encoder_get_delta(&encoder_FL);  }
+int32_t Encoder_DeltaFR(void)  { return encoder_get_delta(&encoder_FR);  }
+int32_t Encoder_DeltaRL(void)  { return encoder_get_delta(&encoder_RL);  }
+int32_t Encoder_DeltaRR(void)  { return encoder_get_delta(&encoder_RR);  }
+
+int32_t Encoder_TotalFL(void)  { return encoder_get_total(&encoder_FL);  }
+int32_t Encoder_TotalFR(void)  { return encoder_get_total(&encoder_FR);  }
+int32_t Encoder_TotalRL(void)  { return encoder_get_total(&encoder_RL);  }
+int32_t Encoder_TotalRR(void)  { return encoder_get_total(&encoder_RR);  }
+
+void Encoder_ResetFL(void)  { encoder_reset(&encoder_FL);  }
+void Encoder_ResetFR(void)  { encoder_reset(&encoder_FR);  }
+void Encoder_ResetRL(void)  { encoder_reset(&encoder_RL);  }
+void Encoder_ResetRR(void)  { encoder_reset(&encoder_RR);  }
+
+float Encoder_RPMFL(float dt)  { return encoder_delta_to_rpm(&encoder_FL, dt); }
+float Encoder_RPMFR(float dt)  { return encoder_delta_to_rpm(&encoder_FR, dt); }
+float Encoder_RPMRL(float dt)  { return encoder_delta_to_rpm(&encoder_RL, dt); }
+float Encoder_RPMRR(float dt)  { return encoder_delta_to_rpm(&encoder_RR, dt); }
+
 

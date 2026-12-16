@@ -4,6 +4,8 @@
 #include <stdint.h>
 #include "stm32f4xx_hal.h"
 
+#include "RoboBase.h"
+
 /*==========配置==========*/
 //PWM配置
 #define PWM_MAX        7200//AutoReload Value
@@ -31,21 +33,33 @@ void Motor_Brake(const MotorConfig *cfg);
 void Motor_Coast(const MotorConfig *cfg);
 
 //便捷封装
-void Motor_LeftSet(int32_t pwm);
-void Motor_RightSet(int32_t pwm);
-/*add motors...*/
-void Motor_LeftBrake(void);
-void Motor_RightBrake(void);
-/*add motors...*/
-void Motor_LeftCoast(void);
-void Motor_RightCoast(void);
-/*add motors...*/
+void Motor_SetFL(int32_t pwm);
+void Motor_SetFR(int32_t pwm);
+void Motor_SetRL(int32_t pwm);
+void Motor_SetRR(int32_t pwm);
+
+void Motor_BrakeFL(void);
+void Motor_BrakeFR(void);
+void Motor_BrakeRL(void);
+void Motor_BrakeRR(void);
+
+void Motor_CoastFL(void);
+void Motor_CoastFR(void);
+void Motor_CoastRL(void);
+void Motor_CoastRR(void);
+
 void Motor_BrakeAll(void);
 void Motor_CoastAll(void);
 
 
 void Motor_DisableAll(void);
 void Motor_EnableAll(void);
+
+
+void Wheel_SetSpeed_test(int32_t FL_speed, int32_t FR_speed, int32_t RL_speed, int32_t RR_speed);
+
+void Wheel_SetSpeed(WHEEL_SPEED speed);
+
 
 #endif
 

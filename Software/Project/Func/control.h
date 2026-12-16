@@ -8,17 +8,34 @@
 #define CTRL_FREQ_HZ        100
 #define CTRL_DT             (1.0f / CTRL_FREQ_HZ)
 
-// 速度环 PID 初值
-#define PID_KP              100.0f
-#define PID_KI              0.0f
-#define PID_KD              0.0f
+// 速度环 PI 参数
+#define PI_KP_FL              100.0f
+#define PI_KI_FL              0.0f
 
-extern volatile float vl;
+#define PI_KP_FR              100.0f
+#define PI_KI_FR              0.0f
+
+#define PI_KP_RL              100.0f
+#define PI_KI_RL              0.0f
+
+#define PI_KP_RR              100.0f
+#define PI_KI_RR              0.0f
+
+
+
+
+extern volatile float actual_FL_rpm;
+extern volatile float actual_FR_rpm;
+extern volatile float actual_RL_rpm;
+extern volatile float actual_RR_rpm;
+
 void Control_Init(void);
 
-void Control_SetTarget(float left_rpm);
+void Control_SetTarget(float FL_rpm, float FR_rpm, float RL_rpm, float RR_rpm);
 void Control_EStop(void);
 void Control_ClearEStop(void);
+
+void control_update(void);
 
 #endif
 

@@ -18,16 +18,29 @@ typedef struct
     int32_t            total_pos;
 } Encoder;
 
-extern Encoder s_encoder_left;
 void Encoder_Init(void);
 
-int32_t Encoder_LeftDelta(void);
+//便携函数
+int32_t Encoder_DeltaFL(void);
+int32_t Encoder_DeltaFR(void);
+int32_t Encoder_DeltaRL(void);
+int32_t Encoder_DeltaRR(void);
 
-int32_t Encoder_LeftTotal(void);
+int32_t Encoder_TotalFL(void);
+int32_t Encoder_TotalFR(void);
+int32_t Encoder_TotalRL(void);
+int32_t Encoder_TotalRR(void);
 
-void    Encoder_LeftReset(void);
+void Encoder_ResetFL(void);
+void Encoder_ResetFR(void);
+void Encoder_ResetRL(void);
+void Encoder_ResetRR(void);
 
-float   Encoder_LeftRPM(int32_t delta, float dt);
+float Encoder_RPMFL(float dt);
+float Encoder_RPMFR(float dt);
+float Encoder_RPMRL(float dt);
+float Encoder_RPMRR(float dt);
+
 
 
 #endif
