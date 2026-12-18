@@ -4,8 +4,9 @@
 
 void BSP_Init(void)
 {
-    Encoder_Init();
-    Motor_Init();
+//    Encoder_Init();
+//    Motor_Init();
+    LightSound_Init();
     
 }
 

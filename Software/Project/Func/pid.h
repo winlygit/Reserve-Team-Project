@@ -9,8 +9,8 @@ typedef struct
     float ki;
     float kd;
     float integral;
-    float integral_min;
-    float integral_max;
+    float integral_min;   //积分下限，自动计算
+    float integral_max;   //积分上限，自动计算
     float prev;
     float out_min;
     float out_max;

@@ -23,18 +23,19 @@
 
 
 
-
+//实际转速
 extern volatile float actual_FL_rpm;
 extern volatile float actual_FR_rpm;
 extern volatile float actual_RL_rpm;
 extern volatile float actual_RR_rpm;
 
 void Control_Init(void);
-
+//设置目标速度
 void Control_SetTarget(float FL_rpm, float FR_rpm, float RL_rpm, float RR_rpm);
+//急停
 void Control_EStop(void);
 void Control_ClearEStop(void);
-
+//核心更新函数
 void control_update(void);
 
 #endif

@@ -1,10 +1,25 @@
 #include "task_init.h"
 
-
 #include "user_task_led.h"
 #include "user_task_uart.h"
 
+//队列
 
+osMessageQueueId_t LogPrintfHandle;
+const osMessageQueueAttr_t LogPrintf_attributes = {
+  .name = "LogPrintf"
+};
+
+osMessageQueueId_t CmdRxHandle;
+const osMessageQueueAttr_t CmdRx_attributes = {
+  .name = "CmdRx"
+};
+
+//streamBuffer
+StreamBufferHandle_t UartRxSB;
+
+
+//任务
 osThreadId_t LedTaskHandle;
 const osThreadAttr_t LedTask_attributes = {
   .name = "LedTask",
@@ -12,17 +27,27 @@ const osThreadAttr_t LedTask_attributes = {
   .priority = (osPriority_t) osPriorityNormal,
 };
 
-osThreadId_t UartTaskHandle;
-const osThreadAttr_t UartTask_attributes = {
-  .name = "UartTask",
-  .stack_size = 128 * 4,
-  .priority = (osPriority_t) osPriorityNormal,
+osThreadId_t UartTxTaskHandle;
+const osThreadAttr_t UartTxTask_attributes = {
+    .name       = "UartTxTask",
+    .stack_size = 1024,
+    .priority   = osPriorityBelowNormal,
 };
+
+osThreadId_t UartRxTaskHandle;
+static const osThreadAttr_t UartRxTask_attributes = {
+    .name       = "UartRxTask",
+    .stack_size = 2048,
+    .priority   = osPriorityAboveNormal,
+};
+
+
+
 
 
 void USER_FREERTOS_Init(void) {
     /* USER CODE BEGIN Init */
-    
+    UartRxSB = xStreamBufferCreate(RX_SB_SIZE, 1);
     /* USER CODE END Init */
 
     /* USER CODE BEGIN RTOS_MUTEX */
@@ -38,12 +63,14 @@ void USER_FREERTOS_Init(void) {
     /* USER CODE END RTOS_TIMERS */
 
     /* USER CODE BEGIN RTOS_QUEUES */
-    /* add queues, ... */
+    LogPrintfHandle = osMessageQueueNew(LOG_QUEUE_LEN, sizeof(LogMsg_t), &LogPrintf_attributes);
+    CmdRxHandle     = osMessageQueueNew(CMD_QUEUE_LEN, sizeof(CmdMsg_t), &CmdRx_attributes);
     /* USER CODE END RTOS_QUEUES */
 
     /* Create the thread(s) */
-    LedTaskHandle = osThreadNew(LedTask, NULL, &LedTask_attributes);
-    UartTaskHandle = osThreadNew(UartTask, NULL, &UartTask_attributes);
+    LedTaskHandle    = osThreadNew(LedTask,    NULL, &LedTask_attributes);
+    UartTxTaskHandle = osThreadNew(UartTxTask, NULL, &UartTxTask_attributes);
+    UartRxTaskHandle = osThreadNew(UartRxTask, NULL, &UartRxTask_attributes);
 
 
     /* USER CODE BEGIN RTOS_EVENTS */

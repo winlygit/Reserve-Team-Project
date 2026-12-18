@@ -60,7 +60,7 @@ void Motor_SetDuty(const MotorConfig *cfg, int32_t pwm)
 
     uint8_t  forward  = (pwm > 0);
     uint32_t duty     = (uint32_t)(forward ? pwm : -pwm);
-    uint8_t  in1_high = forward ^ (cfg->invert < 0);   // invert<0 时交换 IN1/IN2
+    uint8_t  in1_high = forward ^ (cfg->invert < 0);   //invert<0 时交换 IN1/IN2
 
     HAL_GPIO_WritePin(cfg->in1_port, cfg->in1_pin, in1_high ? GPIO_PIN_SET : GPIO_PIN_RESET);
     HAL_GPIO_WritePin(cfg->in2_port, cfg->in2_pin, in1_high ? GPIO_PIN_RESET : GPIO_PIN_SET);

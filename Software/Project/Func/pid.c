@@ -2,7 +2,6 @@
 
 
 //完整PID算法
-
 void PID_Raw_Init(PID_Raw *p, float kp, float ki, float kd, float out_min, float out_max)
 {
     p->kp = kp;
@@ -59,7 +58,6 @@ float PID_Raw_Update(PID_Raw *p, float target, float actual, float dt)
 
 
 //只有PI的PID算法
-
 void PID_PI_Init(PID_PI *p, float kp, float ki, float out_min, float out_max)
 {
     p->kp = kp;

@@ -37,12 +37,12 @@ void Motor_SetFL(int32_t pwm);
 void Motor_SetFR(int32_t pwm);
 void Motor_SetRL(int32_t pwm);
 void Motor_SetRR(int32_t pwm);
-
+//刹车
 void Motor_BrakeFL(void);
 void Motor_BrakeFR(void);
 void Motor_BrakeRL(void);
 void Motor_BrakeRR(void);
-
+//自由滑行
 void Motor_CoastFL(void);
 void Motor_CoastFR(void);
 void Motor_CoastRL(void);
@@ -51,14 +51,12 @@ void Motor_CoastRR(void);
 void Motor_BrakeAll(void);
 void Motor_CoastAll(void);
 
-
 void Motor_DisableAll(void);
 void Motor_EnableAll(void);
 
-
+//测试用，直接写占空比
 void Wheel_SetSpeed_test(int32_t FL_speed, int32_t FR_speed, int32_t RL_speed, int32_t RR_speed);
 
-void Wheel_SetSpeed(WHEEL_SPEED speed);
 
 
 #endif

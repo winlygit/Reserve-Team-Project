@@ -25,12 +25,12 @@ Encoder encoder_RL =
 
 Encoder encoder_RR =
 {
-    .htim   = &htim5,
+    //    .htim   = &htim5,////////////////////////////// / / / //////LED灯gpio重复，暂时测试led
     .cpr    = ENCODER_CPR,
     .invert = -1,//方向，1或-1
 };
 
-//初始化传感器
+//初始化霍尔编码器
 static void encoder_init_one(Encoder *enc)
 {
     HAL_TIM_Encoder_Start(enc->htim, TIM_CHANNEL_ALL);
@@ -92,14 +92,14 @@ int32_t Encoder_TotalFR(void)  { return encoder_get_total(&encoder_FR);  }
 int32_t Encoder_TotalRL(void)  { return encoder_get_total(&encoder_RL);  }
 int32_t Encoder_TotalRR(void)  { return encoder_get_total(&encoder_RR);  }
 
-void Encoder_ResetFL(void)  { encoder_reset(&encoder_FL);  }
-void Encoder_ResetFR(void)  { encoder_reset(&encoder_FR);  }
-void Encoder_ResetRL(void)  { encoder_reset(&encoder_RL);  }
-void Encoder_ResetRR(void)  { encoder_reset(&encoder_RR);  }
+void    Encoder_ResetFL(void)  { encoder_reset(&encoder_FL);  }
+void    Encoder_ResetFR(void)  { encoder_reset(&encoder_FR);  }
+void    Encoder_ResetRL(void)  { encoder_reset(&encoder_RL);  }
+void    Encoder_ResetRR(void)  { encoder_reset(&encoder_RR);  }
 
-float Encoder_RPMFL(float dt)  { return encoder_delta_to_rpm(&encoder_FL, dt); }
-float Encoder_RPMFR(float dt)  { return encoder_delta_to_rpm(&encoder_FR, dt); }
-float Encoder_RPMRL(float dt)  { return encoder_delta_to_rpm(&encoder_RL, dt); }
-float Encoder_RPMRR(float dt)  { return encoder_delta_to_rpm(&encoder_RR, dt); }
+float   Encoder_RPMFL(float dt)  { return encoder_delta_to_rpm(&encoder_FL, dt); }
+float   Encoder_RPMFR(float dt)  { return encoder_delta_to_rpm(&encoder_FR, dt); }
+float   Encoder_RPMRL(float dt)  { return encoder_delta_to_rpm(&encoder_RL, dt); }
+float   Encoder_RPMRR(float dt)  { return encoder_delta_to_rpm(&encoder_RR, dt); }
 
 

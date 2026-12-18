@@ -4,6 +4,7 @@
 #include "bsp_HallEncoder.h"
 #include "bsp_tb6612.h"
 #include "bsp_uart.h"
+#include "bsp_LightSound.h"
 
 
 

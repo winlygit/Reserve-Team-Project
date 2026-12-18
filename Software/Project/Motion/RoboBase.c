@@ -36,7 +36,7 @@ uint8_t RoboBase_InverseKinematics(ROBOBASE_SPEED robobase_speed, WHEEL_SPEED *w
 
 void RoboBase_ForwardKinematics(WHEEL_SPEED wheel_speed, ROBOBASE_SPEED *robobase_speed)
 {
-    const float L = BASE_HALFWIDTH + BASE_HALFLENGTH; // m
+    const float L = BASE_HALFWIDTH + BASE_HALFLENGTH; // 单位：m
 
     const float rpm_to_mps = (PI * WHEEL_RADIUS) / 30.0f;
 
@@ -54,7 +54,7 @@ void RoboBase_ForwardKinematics(WHEEL_SPEED wheel_speed, ROBOBASE_SPEED *robobas
         robobase_speed->z = 0.0f;
     }
 }
-
+//设置物理速度，单位:m/s
 uint8_t RoboBase_SetSpeed(ROBOBASE_SPEED robobase_speed)
 {
     WHEEL_SPEED wheel_speed;
