@@ -1,0 +1,51 @@
+{
+    "serial": {
+        "port": "COM12",
+        "baud": "Baud:115200",
+        "data": "数据位：8",
+        "stop": "停止位：1",
+        "parity": "校验：None"
+    },
+    "mode": {
+        "tx": "ascii",
+        "rx": "ascii"
+    },
+    "frame_build": {
+        "ifuse": "true",
+        "if_header": "true",
+        "header": "40 40",
+        "if_tailer": "true",
+        "tailer": "23 23",
+        "if_verify": "false",
+        "format_verify": "crc8",
+        "if_LEN": "true",
+        "length_LEN": "1",
+        "LEN_byte": "little"
+    },
+    "commands": {
+        "btn_tx": "",
+        "tx_btn1": "asdfasdf",
+        "tx_btn1_2": "ac",
+        "tx_btn1_3": "st",
+        "tx_btn1_4": "",
+        "tx_btn1_5": "",
+        "tx_btn1_6": "",
+        "tx_btn1_7": "",
+        "tx_btn1_8": "",
+        "tx_btn1_9": "",
+        "tx_btn1_10": "",
+        "tx_btn1_11": "",
+        "tx_btn1_12": "",
+        "tx_btn1_13": "",
+        "tx_btn1_14": "",
+        "tx_btn1_15": "",
+        "tx_btn1_16": "",
+        "tx_btn1_17": "",
+        "tx_btn1_18": "",
+        "tx_btn1_19": "",
+        "tx_btn1_20": ""
+    },
+    "background": {
+        "path": ""
+    }
+}

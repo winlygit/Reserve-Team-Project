@@ -1,0 +1,151 @@
+/* ===== 风帆控件，半透明 ===== */
+QFrame#frame_show{
+    background-color: rgba(255, 255, 255, 60);/* 改最后一个值，值越小越透明,实测60较好ψ(｀∇´)ψ  */
+}
+/* ===== 串口助手接收框，半透明 ===== */
+QPlainTextEdit#text_log{
+    background-color: rgba(255, 255, 255, 60);/* 改最后一个值，值越小越透明,实测60较好ψ(｀∇´)ψ  */
+}
+/* ===== 帧设置界面，半透明 ===== */
+QGroupBox {
+    background-color: rgba(255, 255, 255, 100);
+    border: 1px solid rgba(200, 200, 200, 180);
+    border-radius: 4px;
+    margin-top: 10px;
+    padding-top: 8px;
+}
+QPlainTextEdit#plainTextEdit{
+    background-color: rgba(255, 255, 255, 100);
+}
+/* ===== 容器全透明 ===== */
+QWidget#centralwidget,
+QWidget#leftPanel,
+QWidget#rightPanel {
+    background: transparent;
+}
+
+
+/* ===== 标签透明 ===== */
+QLabel {
+    background: transparent;
+}
+
+/* ===== 分组框透明，只留边框 ===== */
+
+
+QGroupBox::title {
+    background: transparent;
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+}
+
+/* ===== 按钮、输入框、下拉框：半透明白 ===== */
+QPushButton,
+QLineEdit,
+QComboBox,
+QSpinBox {
+    background-color: rgba(255, 255, 255, 180);
+    border: 1px solid rgba(200, 200, 200, 180);
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+QPushButton:hover {
+    background-color: rgba(255, 255, 255, 220);
+}
+
+QPushButton:pressed {
+    background-color: rgba(230, 230, 230, 220);
+}
+
+QPushButton:disabled {
+    background-color: rgba(200, 200, 200, 120);
+    color: rgba(120, 120, 120, 200);
+}
+
+QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #c0c0c0;
+    border-radius: 3px;
+    background-color: white;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #2F6FED;
+    border-color: #2F6FED;
+}
+/* ===== 下拉列表弹出的部分 ===== */
+QComboBox QAbstractItemView {
+    background-color: rgba(255, 255, 255, 220);
+    border: 1px solid rgba(200, 200, 200, 180);
+    selection-background-color: rgba(200, 220, 255, 220);
+}
+
+/* ===== Tab 控件 ===== */
+QTabWidget::pane {
+    background: transparent;
+    border: 1px solid rgba(200, 200, 200, 180);
+    border-radius: 4px;
+    top: -1px;
+}
+
+QTabBar::tab {
+    background: transparent;
+    border: 1px solid rgba(200, 200, 200, 180);
+    border-bottom: none;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    padding: 6px 14px;
+    margin-right: 2px;
+}
+
+QTabBar::tab:selected {
+    background: transparent;
+}
+
+QTabBar::tab:hover {
+    background: rgba(255, 255, 255, 220);
+}
+
+/* ===== 多行文本编辑框：连同 viewport 一起透明 ===== */
+QPlainTextEdit{
+    background-color: rgba(255, 255, 255, 180);
+}
+
+QTextEdit {
+    background: transparent;
+    border: 1px solid rgba(200, 200, 200, 180);
+    border-radius: 4px;
+}
+
+QPlainTextEdit QWidget#qt_scrollarea_viewport,
+QTextEdit QWidget#qt_scrollarea_viewport,
+QPlainTextEdit QAbstractScrollArea,
+QTextEdit QAbstractScrollArea {
+    background: transparent;
+}
+
+/* ===== 复选框、单选框 ===== */
+QCheckBox,
+QRadioButton {
+    background: transparent;
+}
+
+/* ===== 滚动条（可选，不加也行） ===== */
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+}
+
+QScrollBar::handle:vertical {
+    background: rgba(180, 180, 180, 180);
+    border-radius: 5px;
+    min-height: 20px;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0px;
+}
