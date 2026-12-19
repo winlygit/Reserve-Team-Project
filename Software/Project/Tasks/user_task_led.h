@@ -5,7 +5,7 @@
 
 void LedTask(void *argument);
 
-
+extern uint8_t flag;
 
 
 #endif

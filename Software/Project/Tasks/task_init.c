@@ -2,6 +2,7 @@
 
 #include "user_task_led.h"
 #include "user_task_uart.h"
+#include "user_task_parse.h"
 
 //队列
 
@@ -41,7 +42,12 @@ static const osThreadAttr_t UartRxTask_attributes = {
     .priority   = osPriorityAboveNormal,
 };
 
-
+osThreadId_t DataParseTaskHandle;
+static const osThreadAttr_t DataParseTask_attributes = {
+    .name       = "DataParseTask",
+    .stack_size = 1024,
+    .priority   = osPriorityAboveNormal,
+};
 
 
 
@@ -71,7 +77,7 @@ void USER_FREERTOS_Init(void) {
     LedTaskHandle    = osThreadNew(LedTask,    NULL, &LedTask_attributes);
     UartTxTaskHandle = osThreadNew(UartTxTask, NULL, &UartTxTask_attributes);
     UartRxTaskHandle = osThreadNew(UartRxTask, NULL, &UartRxTask_attributes);
-
+    DataParseTaskHandle = osThreadNew(DataParseTask, NULL, &DataParseTask_attributes);
 
     /* USER CODE BEGIN RTOS_EVENTS */
     /* add events, ... */

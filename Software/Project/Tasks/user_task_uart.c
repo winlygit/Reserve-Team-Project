@@ -126,7 +126,7 @@ static void parse_byte(uint8_t b)
             memcpy(cmd.payload, s_frame_buf, s_frame_len);
             //led_toggle();
             log_printf("recv: %.*s\r\n", (int)cmd.len, (const char *)cmd.payload);
-            //osMessageQueuePut(CmdRxHandle, &cmd, 0, 0);//解析出来的数据队列送到解析任务
+            osMessageQueuePut(CmdRxHandle, &cmd, 0, 0);//解析出来的数据队列送到解析任务
         }
         s_st = ST_HEAD;
         break;

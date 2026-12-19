@@ -918,6 +918,16 @@
               <FileType>5</FileType>
               <FilePath>..\Tasks\user_task_uart.h</FilePath>
             </File>
+            <File>
+              <FileName>user_task_parse.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Tasks\user_task_parse.c</FilePath>
+            </File>
+            <File>
+              <FileName>user_task_parse.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\Tasks\user_task_parse.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
